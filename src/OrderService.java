@@ -12,16 +12,16 @@ public class OrderService {
             collected = payment.pay(amount);
         }
         repository.save(order);
-        System.out.println(generateInvoice(order, amount, collected));
+        System.out.println(invoices.generateInvoice(order, amount, collected));
         sendNotification(order);
         return collected;
     }
-    public String generateInvoice(Order order, long amount, long collected) {
-        return "INVOICE " + order.getId() + " | total cents=" + amount
-                + " | collected cents=" + collected;
-    }
+
     public void sendNotification(Order order) {
         notifications.sendEmail("Order confirmed: " + order.getId());
     }
     public Order findOrder(String id) { return repository.find(id); }
 }
+
+private final InvoiceGenerator invoices =
+    new InvoiceGenerator();

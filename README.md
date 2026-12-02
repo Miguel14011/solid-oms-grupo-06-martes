@@ -50,3 +50,6 @@ Consultar el archivo GUIA_EJECUCION.md.
 
 Si la refactorización requiere cambios en los comandos de
 compilación o ejecución, actualizar dicho archivo.
+
+Violación	Solución	Beneficio
+OrderService contiene la lógica de generación de facturas.	Se trasladó esta responsabilidad a InvoiceGenerator.	El formato de las facturas puede cambiar sin modificar OrderService.
